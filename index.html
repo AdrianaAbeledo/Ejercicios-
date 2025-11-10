@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Octavos 2025 - Videojuegos</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f3f6fa;
+      color: #333;
+    }
+
+    header, footer {
+      background-color: #4a90e2;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    main {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* --- Pestañas principales (para los juegos) --- */
+    .main-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .main-tab {
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #555;
+      background-color: #e0ebff;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .main-tab.active {
+      background-color: #4a90e2;
+      color: white;
+    }
+
+    /* --- Pestañas internas (pasos dentro de cada juego) --- */
+    .tabs {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .tab {
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #555;
+      border-radius: 10px 10px 0 0;
+      transition: 0.3s;
+    }
+
+    .tab:hover { background-color: #e0ebff; }
+    .tab.active { background-color: #4a90e2; color: white; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img {
+      border-radius: 10px;
+      margin-top: 15px;
+      max-width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>✍️ Octavos 2025 ✍️</h1>
+    <p>¡Ejercicios de Videojuegos!</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <!-- Pestañas principales -->
+      <div class="main-tabs">
+        <div class="main-tab active" data-game="1">🚀 Videojuego Galáctico</div>
+        <div class="main-tab" data-game="2">🪜 Videojuego con Plataformas</div>
+      </div>
+
+      <!-- --- JUEGO 1 --- -->
+      <div id="game-1" class="game-section active">
+        <h2>Actividad: Videojuego Galáctico</h2>
+
+        <div class="tabs">
+          <div class="tab active" data-tab="1-1">Paso 1</div>
+          <div class="tab active" data-tab="1-2">Paso 2</div>
+          <div class="tab" data-tab="1-3">Paso 3</div>
+          <div class="tab" data-tab="1-4">Paso 4</div>
+          <div class="tab" data-tab="1-5">Paso 5</div>
+          <div class="tab" data-tab="1-6">Paso 6</div>
+        </div>
+
+        <div id="tab-1-1" class="tab-content active">
+          <p>🔹 Dibujar fondo</p>
+          <p>🔹 Dibujar nave</p>
+          <p>🔹 Acciones de la nave</p>
+          <img src="imagesgalaxy/1.png" alt="Paso 1 - Galáctico">
+        </div>
+
+        <div id="tab-1-2" class="tab-content active">
+          <p>🔹 Proyectil</p>
+          <img src="imagesgalaxy/2.png" alt="Paso 2 - Galáctico">
+        </div>
+
+        <div id="tab-1-3" class="tab-content">
+          <p>🔹 Añadir enemigos</p>
+          <p>🔹 Destruir enemigos</p>
+          <img src="imagesgalaxy/3.png" alt="Paso 3 - Galáctico">
+        </div>
+
+        <div id="tab-1-4" class="tab-content">
+          <p>🔹 Efectos para el choque</p>
+          <img src="imagesgalaxy/4.png" alt="Paso 4 - Galáctico">
+        </div>
+
+        <div id="tab-1-5" class="tab-content">
+          <p>🔹 Agregar dardos diferentes (Arreglos)</p>
+          <img src="imagesgalaxy/5.png" alt="Paso 5 - Galáctico">
+        </div>
+
+        <div id="tab-1-6" class="tab-content">
+          <p>🔹 Agregar barra de combustible (Extensiones)</p>
+          <img src="imagesgalaxy/6.png" alt="Paso 6 - Galáctico">
+        </div>
+      </div>
+
+      <!-- --- JUEGO 2 --- -->
+      <div id="game-2" class="game-section" style="display:none;">
+        <h2>Actividad: Videojuego con Plataformas</h2>
+
+        <div class="tabs">
+          <div class="tab active" data-tab="2-1">Paso 1</div>
+          <div class="tab" data-tab="2-2">Paso 2</div>
+          <div class="tab" data-tab="2-3">Paso 3</div>
+          <div class="tab" data-tab="2-4">Paso 4</div>
+          <div class="tab" data-tab="2-5">Paso 5</div>
+          <div class="tab" data-tab="2-6">Paso 6</div>
+        </div>
+
+        <div id="tab-2-1" class="tab-content active">
+          <p>🔹 Comenzar</p>
+          <img src="imagesplataformas/1.png" alt="Paso 1 - Plataformas">
+        </div>
+
+        <div id="tab-2-2" class="tab-content">
+          <p>🔹 Dibujar plataformas</p>
+          <img src="imagesplataformas/2.png" alt="Paso 2 - Plataformas">
+        </div>
+
+        <div id="tab-2-3" class="tab-content">
+          <p>🔹 My tiles</p>
+          <img src="imagesplataformas/3.png" alt="Paso 3 - Plataformas">
+        </div>
+
+        <div id="tab-2-4" class="tab-content">
+          <p>🔹 Hacer que el jugador caiga en picada</p>
+          <img src="imagesplataformas/4.png" alt="Paso 4 - Plataformas">
+        </div>
+
+        <div id="tab-2-5" class="tab-content">
+          <p>🔹 Convertir los cuadrados en monedas</p>
+          <img src="imagesplataformas/5.png" alt="Paso 5 - Plataformas">
+          <p>Guía: cómo crear monedas</p>
+          <img src="imagesplataformas/crearmonedas.png" alt="Crear monedas - Plataformas">
+        </div>
+
+        <div id="tab-2-6" class="tab-content">
+          <p>🔹 Hacer saltar al personaje</p>
+          <img src="imagesplataformas/6.png" alt="Paso 6 - Plataformas">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Adriana</p>
+  </footer>
+
+  <script>
+    // --- Control de pestañas principales ---
+    const mainTabs = document.querySelectorAll('.main-tab');
+    const gameSections = document.querySelectorAll('.game-section');
+
+    mainTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        mainTabs.forEach(t => t.classList.remove('active'));
+        gameSections.forEach(g => g.style.display = 'none');
+        tab.classList.add('active');
+        document.getElementById(`game-${tab.dataset.game}`).style.display = 'block';
+      });
+    });
+
+    // --- Control de pestañas internas (pasos) ---
+    const allTabs = document.querySelectorAll('.tab');
+    const allContents = document.querySelectorAll('.tab-content');
+
+    allTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const group = tab.dataset.tab.split('-')[0];
+        const gameTabs = document.querySelectorAll(`.tab[data-tab^="${group}-"]`);
+        const gameContents = document.querySelectorAll(`.tab-content[id^="tab-${group}-"]`);
+        gameTabs.forEach(t => t.classList.remove('active'));
+        gameContents.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(`tab-${tab.dataset.tab}`).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
